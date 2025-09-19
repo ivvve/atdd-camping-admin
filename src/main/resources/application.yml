@@ -3,18 +3,13 @@ spring:
     name: camping-admin-service
   
   datasource:
-    url: jdbc:h2:mem:testdb
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: 
-  
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
-  
+    url: jdbc:mysql://localhost:3306/admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
+    database-platform: org.hibernate.dialect.MySQL8Dialect
     hibernate:
       ddl-auto: create-drop
     show-sql: true
@@ -25,10 +20,10 @@ spring:
   sql:
     init:
       mode: always
-        
+
 server:
   port: 8080
-  
+
 logging:
   level:
     com.camping.admin: DEBUG
