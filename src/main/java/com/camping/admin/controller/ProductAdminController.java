@@ -10,6 +10,7 @@ import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -104,6 +105,7 @@ public class ProductAdminController {
     }
 
     @PutMapping("/{productId}")
+    @Transactional // TODO 임시처리: dirty checking을 통한 update 처리
     public ResponseEntity<Product> updateProduct(
             @PathVariable Long productId,
             @RequestBody Map<String, Object> body) {
